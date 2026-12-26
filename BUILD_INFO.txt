@@ -1,0 +1,13 @@
+built_at=2026-12-26T16:53:08.406263+00:00
+source=default_cards
+cards=35389
+printings=113454
+bulk_file=default_cards.jsonl.gz
+bulk_updated_at=2026-12-26T10:06:26.024+00:00
+bulk_bytes=56277813
+oracle_tags=243426
+game_changers=59
+combos_built_at=2026-12-21T13:16:29.151570+00:00
+combos=129828
+combos_source=variants.json.gz 2026-12-21T12:11:36.901859+00:00 7.7.2
+rules_built_at=2026-12-21T13:16:30.535396+00:00

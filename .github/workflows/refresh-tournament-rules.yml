@@ -1,0 +1,39 @@
+name: Refresh Magic Tournament Rules
+
+on:
+  schedule:
+    - cron: "47 6 * * 1" # Monday 06:47 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: index-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch English Tournament Rules PDF
+        run: python scripts/fetch_tournament_rules.py
+
+      - name: Publish changes to data branch
+        run: |
+          git fetch origin data
+          published=$(git rev-parse --verify origin/data:MagicTournamentRules.pdf 2>/dev/null || true)
+          downloaded=$(git hash-object MagicTournamentRules.pdf)
+          if [ "$published" = "$downloaded" ]; then
+            echo "Magic Tournament Rules PDF is unchanged."
+            exit 0
+          fi
+          python scripts/publish_data_branch.py \
+            --own MagicTournamentRules.pdf BUILD_INFO.txt \
+            --message "tournament rules $(date -u +%Y-%m-%d)"

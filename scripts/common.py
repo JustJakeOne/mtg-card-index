@@ -22,6 +22,7 @@ INFO_ORDER = [
     "bulk_file", "bulk_updated_at", "bulk_bytes",
     "oracle_tags", "game_changers",
     "combos_built_at", "combos", "combos_source", "rules_built_at",
+    "tournament_rules_built_at",
 ]
 
 

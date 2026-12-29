@@ -27,6 +27,7 @@ KNOWN = [
     "default_cards.jsonl.gz",
     "combos.jsonl",
     "MagicCompRules.txt",
+    "MagicTournamentRules.pdf",
 ]
 
 
